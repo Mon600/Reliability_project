@@ -21,7 +21,7 @@ public class GameAdapter {
         this.client = clientFactory.getRestClient(baseUri);
     }
 
-    @Cacheable(value = "games", key="'all'")
+    @Cacheable(value = "games")
     public List<String> getGames(List<Integer> gameIds) {
         return Objects.requireNonNull(client.get()
                         .uri(

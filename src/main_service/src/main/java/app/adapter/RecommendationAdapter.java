@@ -28,12 +28,12 @@ public class RecommendationAdapter {
     private String baseUri;
 
     private final RetryRegistry retryRegistry;
+    private final ClientFactory clientFactory;
 
     private RestClient client;
 
     @jakarta.annotation.PostConstruct
     public void init() {
-        ClientFactory clientFactory = new ClientFactory();
         this.client = clientFactory.getRestClient(baseUri);
     }
 

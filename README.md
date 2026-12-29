@@ -8,7 +8,7 @@
 
 | Компонент | Технологии |
 |---|---|
-| Общее | Java 21, Spring Boot 4.1.2, Gradle (wrapper 9.6.0), Lombok, Docker, Docker Compose |
+| Общее | Java 21, Spring Boot 4.1.2, Gradle (Wrapper), Lombok, Docker, Docker Compose |
 | main_service | Spring Web MVC, Spring Boot Actuator, Spring AOP, Resilience4j (retry, circuit breaker, rate limiter), Caffeine cache, RestClient |
 | game_service | Spring Web MVC |
 | recommendations | Spring Web MVC |
@@ -97,3 +97,18 @@ docker compose logs -f main-service
 - Внутри compose сервисы обращаются друг к другу по именам `game-service` и `recommendations`.
 - Базы данных в проекте нет, состояние хранится только в памяти и в кэше Caffeine.
 - Образы собираются многоступенчато: сборка Gradle в `eclipse-temurin:21-jdk`, запуск в `eclipse-temurin:21-jre` от непривилегированного пользователя.
+
+## Тесты
+
+Из корня проекта в Bash
+
+```bash
+cd src/game_service
+./gradlew test
+cd ../recommendations
+./gradlew test
+cd ../main_service
+./gradlew test
+```
+
+В PowerShell используйте `.\gradlew.bat` вместо `./gradlew`.
